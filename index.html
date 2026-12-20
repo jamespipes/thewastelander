@@ -3,311 +3,519 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Wastelander — homelab builds, self-hosting guides, digital rights, and field documentation from the tech wasteland." />
-  <title>The Wastelander // thewastelander.com</title>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Share+Tech+Mono&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <title>The Wastelander — Salvage · Repair · Self-Host</title>
+  <meta name="description" content="Salvage hardware. Fix what's dead. Own your media. Local Richmond, VA e-waste recovery, computer repair, and self-hosting dispatches." />
+
+  <!-- Google Fonts: Oswald (Display), Share Tech Mono (UI/Labels), Source Serif 4 (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Share+Tech+Mono&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
+    /* =====================================================================
+       THE WASTELANDER — Canonical Design System Tokens (--wl-*)
+       ===================================================================== */
     :root {
-      --amber:#e8a020; --amber-dim:#a86e10; --amber-glow:#ffbe44;
-      --green:#4ade80; --red:#ef4444;
-      --bg:#0a0905; --bg-panel:#100e08; --bg-raised:#161209;
-      --border:#2a2218; --border-lit:#4a3a20;
-      --text:#c8a870; --text-dim:#7a6040; --text-bright:#f0d090;
-      --mono:'Share Tech Mono',monospace; --display:'Oswald',sans-serif; --serif:'Source Serif 4',serif;
+      --wl-bg: #0a0905;
+      --wl-bg-surface: #11100a;
+      --wl-bg-panel: #16140d;
+      --wl-border: #2a1a00;
+
+      --wl-amber: #e8a020;
+      --wl-amber-glow: #ffcc44;
+      --wl-amber-dim: #b87818;
+      --wl-amber-muted: #7a5010;
+      --wl-amber-faint: #3d2808;
+
+      --wl-text: #c8a870;
+      --wl-text-bright: #f0b030;
+
+      --wl-od: #4b5320;
+      --wl-od-mid: #6b7340;
+      --wl-od-light: #a0b060;
+      --wl-od-dark: #22260f;
+
+      --font-display: 'Oswald', sans-serif;
+      --font-mono: 'Share Tech Mono', monospace;
+      --font-body: 'Source Serif 4', Georgia, serif;
     }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--text);font-family:var(--serif);font-weight:300;font-size:16px;line-height:1.7;}
-    body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.08) 2px,rgba(0,0,0,0.08) 4px);pointer-events:none;z-index:9999;}
-    body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:0.4;}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-    @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes scandown{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}
 
-    .tape{background:var(--amber);color:var(--bg);font-family:var(--mono);font-size:11px;letter-spacing:0.15em;padding:5px 40px;display:flex;justify-content:space-between;align-items:center;}
-    .tape .blink{animation:blink 1.2s step-end infinite;}
+    * {
+      box-sizing: border-box;
+    }
 
-    header{padding:56px 40px 40px;border-bottom:1px solid var(--border-lit);background:linear-gradient(180deg,#1a1408 0%,var(--bg) 100%);position:relative;overflow:hidden;}
-    header .scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(232,160,32,0.15),transparent);animation:scandown 6s linear infinite;pointer-events:none;}
-    .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.3em;color:var(--amber-dim);text-transform:uppercase;margin-bottom:16px;}
-    h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,5vw,4rem);line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber-glow);text-shadow:0 0 40px rgba(232,160,32,0.3),0 0 80px rgba(232,160,32,0.1);margin-bottom:12px;animation:fadeup 0.6s ease both;}
-    .header-sub{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--text-dim);text-transform:uppercase;margin-bottom:28px;}
-    .header-meta{display:flex;gap:24px;flex-wrap:wrap;}
-    .meta-item{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--text-dim);display:flex;align-items:center;gap:8px;}
-    .meta-item span{color:var(--amber);}
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--wl-bg);
+      color: var(--wl-text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    nav{background:var(--bg-panel);border-bottom:1px solid var(--border);padding:0 40px;display:flex;overflow-x:auto;gap:0;position:sticky;top:0;z-index:100;}
-    nav a{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;padding:14px 20px;border-right:1px solid var(--border);white-space:nowrap;transition:color 0.15s,background 0.15s;}
-    nav a:first-child{border-left:1px solid var(--border);}
-    nav a:hover,nav a.active{color:var(--amber);background:rgba(232,160,32,0.05);}
+    .font-display { font-family: var(--font-display); }
+    .font-mono-wl { font-family: var(--font-mono); }
+    .font-body-wl { font-family: var(--font-body); }
 
-    main{max-width:1100px;margin:0 auto;padding:56px 40px 40px;}
+    /* CRT Scanline Overlay (Non-blocking) */
+    .wl-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+      opacity: 0.5;
+    }
 
-    /* HERO */
-    .hero-grid{display:grid;grid-template-columns:1fr 320px;gap:40px;margin-bottom:64px;animation:fadeup 0.5s ease both;}
-    .hero-desc{font-size:1.05rem;line-height:1.8;color:var(--text);margin-bottom:14px;}
-    .hero-desc em{font-style:italic;color:var(--text-bright);}
-    .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;}
-    .btn{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;padding:10px 20px;border:1px solid var(--border-lit);color:var(--amber);background:var(--bg-panel);transition:all 0.15s;cursor:pointer;display:inline-block;}
-    .btn:hover{background:var(--amber);color:var(--bg);border-color:var(--amber);}
-    .btn.primary{background:var(--amber);color:var(--bg);border-color:var(--amber);}
-    .btn.primary:hover{background:var(--amber-glow);border-color:var(--amber-glow);}
+    /* Hero Title Amber Glow */
+    .wl-hero-title {
+      font-family: var(--font-display);
+      color: var(--wl-amber-glow);
+      text-shadow:
+        0 0 12px rgba(255, 204, 68, 0.42),
+        0 0 28px rgba(232, 160, 32, 0.22);
+      letter-spacing: 0.08em;
+    }
 
-    /* STATUS PANEL */
-    .status-panel{background:var(--bg-panel);border:1px solid var(--border-lit);padding:20px;}
-    .status-title{font-family:var(--mono);font-size:10px;letter-spacing:0.25em;color:var(--amber-dim);text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:16px;}
-    .status-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;}
-    .status-row:last-child{border-bottom:none;}
-    .status-label{color:var(--text-dim);letter-spacing:0.08em;}
-    .status-val{color:var(--text-bright);letter-spacing:0.05em;}
-    .status-val.online{color:var(--green);}
-    .status-val.pending{color:var(--amber);}
-    .status-val.offline{color:var(--red);}
-    .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;}
-    .dot.online{background:var(--green);box-shadow:0 0 6px var(--green);}
-    .dot.pending{background:var(--amber);animation:blink 1.5s step-end infinite;}
-    .dot.offline{background:var(--red);}
+    /* Keyframe Animations */
+    @keyframes wlBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.12; }
+    }
 
-    /* SECTIONS */
-    .section{margin-bottom:64px;animation:fadeup 0.5s ease both;}
-    .section-head{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--border-lit);margin-bottom:32px;}
-    .sec-num{font-family:var(--mono);font-size:11px;color:var(--amber-dim);border:1px solid var(--border-lit);background:var(--bg-panel);padding:3px 9px;letter-spacing:0.1em;flex-shrink:0;}
-    h2{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-bright);}
-    h3{font-family:var(--display);font-weight:400;font-size:1rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber);margin:40px 0 16px;}
+    @keyframes wlFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-    /* EXPANDABLE POST CARDS */
-    .post-list{display:flex;flex-direction:column;gap:4px;}
+    .wl-blink {
+      animation: wlBlink 1.15s step-end infinite;
+    }
 
-    .post-card{background:var(--bg-panel);border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color 0.15s;}
-    .post-card.featured{border-color:var(--border-lit);}
-    .post-card.open{border-color:var(--border-lit);}
+    .wl-fadeup {
+      opacity: 0;
+      animation: wlFadeUp 0.6s ease-out forwards;
+    }
 
-    .post-card-header{display:grid;grid-template-columns:1fr auto;align-items:stretch;cursor:pointer;user-select:none;}
+    .wl-delay-1 { animation-delay: 0.08s; }
+    .wl-delay-2 { animation-delay: 0.18s; }
+    .wl-delay-3 { animation-delay: 0.28s; }
+    .wl-delay-4 { animation-delay: 0.38s; }
 
-    .post-card-top{padding:18px 20px 14px;}
-    .post-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:var(--amber-dim);text-transform:uppercase;margin-bottom:8px;}
-    .post-card.featured .post-tag{color:var(--amber);}
-    .post-title{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-bright);margin-bottom:6px;}
-    .post-date{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.1em;margin-bottom:10px;}
-    .post-desc{font-size:0.88rem;color:var(--text);line-height:1.6;}
+    /* Top Status Tape Bar */
+    .wl-tape {
+      background-color: var(--wl-bg-surface);
+      border-bottom: 1px solid var(--wl-amber-faint);
+      color: var(--wl-amber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
 
-    .post-toggle{display:flex;align-items:center;justify-content:center;width:48px;border-left:1px solid var(--border);background:rgba(0,0,0,0.15);flex-shrink:0;}
-    .post-arrow{font-family:var(--mono);font-size:18px;color:var(--text-dim);transition:color 0.15s,transform 0.25s;display:inline-block;}
-    .post-card-header:hover .post-arrow{color:var(--amber);}
-    .post-card.open .post-arrow{transform:rotate(90deg);color:var(--amber);}
+    /* Circular Double-Ring Emblem Container (192px) */
+    .wl-emblem-outer {
+      width: 192px;
+      height: 192px;
+      border-radius: 9999px;
+      padding: 6px;
+      background: linear-gradient(145deg, var(--wl-od-dark), var(--wl-bg-surface));
+      border: 4px solid var(--wl-od);
+      box-shadow: 0 0 24px rgba(75, 83, 32, 0.25);
+    }
 
-    .post-expand{display:none;border-top:1px solid var(--border);}
-    .post-card.open .post-expand{display:block;}
+    .wl-emblem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 2px solid var(--wl-amber);
+      background-color: #0e0c07;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    .post-expand-inner{padding:24px 20px;}
-    .post-expand-inner p{font-size:0.92rem;color:var(--text);line-height:1.8;margin-bottom:14px;}
-    .post-expand-inner p:last-child{margin-bottom:0;}
-    .post-expand-inner em{font-style:italic;color:var(--text-bright);}
-    .post-expand-inner strong{color:var(--text-bright);font-style:normal;}
+    /* Round inline SVG placeholder always seated behind the JPG */
+    .wl-emblem-placeholder {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #12100a;
+    }
 
-    .post-expand-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid var(--border);font-family:var(--mono);font-size:10px;}
-    .post-status{display:flex;align-items:center;gap:6px;}
+    .wl-emblem-placeholder svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
-    .p-callout{border-left:3px solid var(--amber);background:rgba(232,160,32,0.05);padding:12px 16px;margin:16px 0;font-size:0.875rem;}
-    .p-callout-label{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+    /* JPG badge fades in smoothly once loaded */
+    #timmy-badge-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+      opacity: 0;
+      transition: opacity 0.45s ease-in-out;
+    }
 
-    /* ABOUT SECTION */
-    .about-grid{display:grid;grid-template-columns:1fr 280px;gap:40px;}
-    .about-prose p{font-size:0.92rem;margin-bottom:14px;line-height:1.8;}
-    .about-prose em{font-style:italic;color:var(--text-bright);}
-    .callout{border-left:3px solid var(--amber);background:rgba(232,160,32,0.05);padding:14px 18px;margin:20px 0;font-size:0.87rem;}
-    .callout-label{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+    #timmy-badge-img.is-loaded {
+      opacity: 1;
+    }
 
-    /* BACK TO TOP */
-    .back-to-top{max-width:1100px;margin:0 auto;padding:0 40px 56px;display:flex;justify-content:flex-end;}
+    /* Action Buttons */
+    .wl-btn-primary {
+      background-color: var(--wl-amber);
+      color: #0a0905;
+      border: 1px solid var(--wl-amber);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
 
-    footer{border-top:1px solid var(--border);padding:24px 40px;font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--text-dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
-    footer a{color:var(--amber-dim);text-decoration:none;}
-    footer a:hover{color:var(--amber);}
+    .wl-btn-primary:hover {
+      background-color: var(--wl-amber-glow);
+      transform: translateY(-1px);
+    }
 
-    @media(max-width:900px){.hero-grid,.about-grid{grid-template-columns:1fr;}.status-panel{display:none;}}
-    @media(max-width:640px){header,main,footer{padding-left:20px;padding-right:20px;}nav{padding:0 20px;}.tape{padding:5px 20px;}.back-to-top{padding-left:20px;padding-right:20px;}}
+    .wl-btn-secondary {
+      background-color: transparent;
+      color: var(--wl-text-bright);
+      border: 1px solid var(--wl-amber-dim);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .wl-btn-secondary:hover {
+      border-color: var(--wl-amber);
+      background-color: rgba(232, 160, 32, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .wl-btn-email {
+      background-color: var(--wl-bg-surface);
+      color: var(--wl-text);
+      border: 1px solid var(--wl-od-mid);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wl-btn-email:hover {
+      border-color: var(--wl-od-light);
+      background-color: var(--wl-od-dark);
+    }
+
+    /* Capability Cards */
+    .wl-card {
+      background-color: var(--wl-bg-surface);
+      border: 1px solid var(--wl-border);
+      border-top: 2px solid var(--wl-od);
+      transition: border-color 0.2s ease;
+    }
+
+    .wl-card:hover {
+      border-color: var(--wl-amber-faint);
+      border-top-color: var(--wl-od-light);
+    }
+
+    /* Toast Notification (No alert()) */
+    #wl-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--wl-od-dark);
+      color: var(--wl-od-light);
+      border: 1px solid var(--wl-od-mid);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 10px 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 10000;
+    }
+
+    #wl-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
 
-  <div class="tape">
-    <span>THEWASTELANDER.COM // FIELD DOCUMENTATION &nbsp;//&nbsp; LATEST: YOU DON'T OWN ANYTHING. YET.</span>
-    <span class="blink">● TRANSMITTING</span>
+  <!-- Subtle CRT Scanlines Overlay -->
+  <div class="wl-scanlines" aria-hidden="true"></div>
+
+  <!-- 1. TOP TAPE / STATUS BAR -->
+  <div class="wl-tape w-full px-4 py-2.5">
+    <div class="max-w-[960px] mx-auto flex items-center justify-center gap-2.5 flex-wrap text-center">
+      <span>EST. RICHMOND, VA // SALVAGE &amp; SELF-HOST</span>
+      <span class="inline-block w-2 h-3.5 bg-[#e8a020] wl-blink" aria-hidden="true"></span>
+    </div>
   </div>
 
-  <header>
-    <div class="scan-line"></div>
-    <div class="eyebrow">Field Documentation // Homelab, Builds &amp; Digital Rights</div>
-    <h1>The Wastelander</h1>
-    <div class="header-sub">Surviving the tech wasteland — one build at a time</div>
-    <div class="header-meta">
-      <div class="meta-item">DOMAIN <span>thewastelander.com</span></div>
-      <div class="meta-item">HOST <span>Cloudflare Pages</span></div>
-      <div class="meta-item">STATUS <span style="color:var(--green)">● ONLINE</span></div>
+  <!-- Main Container -->
+  <main class="w-full max-w-[960px] mx-auto px-6 sm:px-10 py-12 sm:py-16 flex flex-col justify-between min-h-[calc(100vh-42px)]">
+
+    <div>
+      <!-- 2. HERO HUB -->
+      <header class="text-center flex flex-col items-center pb-14 border-b border-[#2a1a00]">
+
+        <!-- Circular Double-Ring Emblem (OD Green Outer + Amber Inner) -->
+        <div class="wl-emblem-outer wl-fadeup mb-7" title="Terminal Timmy — The Wastelander">
+          <div class="wl-emblem-inner">
+
+            <!-- Inline SVG Round Terminal Timmy Placeholder (Visible while JPG loads or if missing) -->
+            <div class="wl-emblem-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 160 160" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <rect width="160" height="160" fill="#12100a" />
+                <!-- Subtle radial vignette ring -->
+                <circle cx="80" cy="80" r="70" fill="none" stroke="#4b5320" stroke-width="1.25" stroke-dasharray="4 3" />
+                <!-- Centered Retro CRT Monitor Head (No Text) -->
+                <g transform="translate(0, 8)">
+                  <!-- CRT Handle -->
+                  <path d="M56 38 Q80 26 104 38" fill="none" stroke="#c8a870" stroke-width="4" stroke-linecap="round" />
+                  <!-- CRT Monitor Outer Shell -->
+                  <rect x="34" y="38" width="92" height="70" rx="10" fill="#2a2417" stroke="#c8a870" stroke-width="2.5" />
+                  <!-- CRT Screen Bezel -->
+                  <rect x="44" y="48" width="72" height="50" rx="6" fill="#0a0905" stroke="#4b5320" stroke-width="2" />
+                  <!-- Glowing Amber Pixel Eyes & Smile -->
+                  <rect x="59" y="61" width="11" height="14" rx="2" fill="#e8a020" />
+                  <rect x="90" y="61" width="11" height="14" rx="2" fill="#e8a020" />
+                  <path d="M62 84 Q80 94 98 84" fill="none" stroke="#e8a020" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Actual Badge Image (Fades in over placeholder on load) -->
+            <img
+              id="timmy-badge-img"
+              src="timmybadge.jpg"
+              alt="Terminal Timmy — The Wastelander"
+              onload="this.classList.add('is-loaded');"
+              onerror="this.style.display='none';"
+            />
+          </div>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="wl-hero-title text-5xl sm:text-7xl font-bold uppercase leading-none mb-4 wl-fadeup wl-delay-1">
+          THE WASTELANDER
+        </h1>
+
+        <!-- Tagline -->
+        <p class="font-body-wl text-lg sm:text-2xl font-light text-[#c8a870] max-w-xl leading-relaxed mb-9 wl-fadeup wl-delay-2">
+          Salvage hardware. Fix what's dead. Own your media.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <nav aria-label="Primary Social and Contact Links" class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-xl wl-fadeup wl-delay-3">
+          <a
+            href="https://www.youtube.com/@terminaltimmy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wl-btn-primary rounded px-6 py-3.5 w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold uppercase"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            YouTube
+          </a>
+
+          <a
+            href="https://www.instagram.com/thewastelander_ig"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wl-btn-secondary rounded px-6 py-3.5 w-full sm:w-auto inline-flex items-center justify-center gap-2 uppercase"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Instagram
+          </a>
+        </nav>
+
+        <!-- Click-to-Copy Email Button -->
+        <div class="mt-4 wl-fadeup wl-delay-3">
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="wl-btn-email rounded px-5 py-2.5 inline-flex items-center gap-2 cursor-pointer"
+            aria-label="Copy timmy@thewastelander.com to clipboard"
+          >
+            <span class="text-[#a0b060]">EMAIL:</span>
+            <span class="text-[#f0b030]">timmy@thewastelander.com</span>
+            <svg id="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a0b060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3. 3-COLUMN CAPABILITY STRIP -->
+      <section aria-label="Core Capabilities" class="py-12 wl-fadeup wl-delay-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="wl-card rounded p-6">
+            <p class="font-mono-wl text-[10px] tracking-[0.18em] text-[#a0b060] mb-2">
+              01 // RECLAMATION
+            </p>
+            <h2 class="font-display text-xl font-semibold tracking-wide text-[#f0b030] uppercase mb-2.5">
+              E-Waste &amp; Salvage
+            </h2>
+            <p class="font-body-wl text-[15px] leading-relaxed text-[#c8a870]">
+              Rescuing ignored office hardware and giving castoff gear a second life.
+            </p>
+          </article>
+
+          <article class="wl-card rounded p-6">
+            <p class="font-mono-wl text-[10px] tracking-[0.18em] text-[#a0b060] mb-2">
+              02 // BENCH WORK
+            </p>
+            <h2 class="font-display text-xl font-semibold tracking-wide text-[#f0b030] uppercase mb-2.5">
+              Computer Repair
+            </h2>
+            <p class="font-body-wl text-[15px] leading-relaxed text-[#c8a870]">
+              Triage, diagnostics, upgrades, and keeping local machines running.
+            </p>
+          </article>
+
+          <article class="wl-card rounded p-6">
+            <p class="font-mono-wl text-[10px] tracking-[0.18em] text-[#a0b060] mb-2">
+              03 // LOCAL FIRST
+            </p>
+            <h2 class="font-display text-xl font-semibold tracking-wide text-[#f0b030] uppercase mb-2.5">
+              Home NAS &amp; Self-Host
+            </h2>
+            <p class="font-body-wl text-[15px] leading-relaxed text-[#c8a870]">
+              Replacing monthly cloud subscriptions with your own local hardware.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. MINIMAL FUTURE TRANSMISSIONS / FIELD LOG PLACEHOLDER BAND -->
+      <section aria-label="Future Transmissions" class="pb-12 wl-fadeup wl-delay-4">
+        <div class="rounded border border-dashed border-[#4b5320] bg-[#11100a] px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#e8a020] wl-blink" aria-hidden="true"></span>
+              <span class="font-mono-wl text-[11px] tracking-[0.18em] text-[#a0b060] uppercase">
+                FIELD LOG // STANDBY
+              </span>
+            </div>
+            <p class="font-body-wl text-[15px] text-[#c8a870] leading-relaxed max-w-xl">
+              Future dispatches, build notes, and repair logs will sync directly with YouTube <strong class="font-normal text-[#f0b030]">@terminaltimmy</strong>.
+            </p>
+          </div>
+          <a
+            href="https://www.youtube.com/@terminaltimmy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono-wl text-xs tracking-[0.12em] uppercase text-[#e8a020] hover:text-[#ffcc44] border border-[#2a1a00] hover:border-[#e8a020] rounded px-4 py-2.5 whitespace-nowrap transition-colors"
+          >
+            @terminaltimmy &rarr;
+          </a>
+        </div>
+      </section>
     </div>
-  </header>
 
-  <nav>
-    <a href="index.html" class="active">Home</a>
-    
-    <a href="guides.html">Guides</a>
-    <a href="about.html">About</a>
-  </nav>
-
-  <main>
-
-    <!-- HERO -->
-    <div class="hero-grid">
-      <div>
-        <p class="hero-desc">Welcome to The Wastelander — a field journal documenting homelab builds, hardware experiments, self-hosting guides, and the ongoing fight for <em>digital ownership</em>. No cloud dependencies. No monthly fees. No one else's rules.</p>
-        <p class="hero-desc">Projects span a full home network overhaul, a 3-machine Proxmox homelab, a self-hosted media stack, and a running commentary on why you don't actually own the things you think you've paid for — <em>and what to do about it</em>.</p>
-        <div class="btn-row">
-          <a href="guides.html" class="btn primary">Guides</a>
-          <a href="#about" class="btn">About</a>
-        </div>
+    <!-- 5. MINIMAL FOOTER -->
+    <footer class="border-t border-[#2a1a00] pt-6 mt-4 font-mono-wl text-[10px] tracking-[0.14em] uppercase text-[#7a5010] flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
+      <span>THE WASTELANDER &mdash; Richmond, VA</span>
+      <div class="flex items-center justify-center gap-4 flex-wrap">
+        <a href="https://www.youtube.com/@terminaltimmy" target="_blank" rel="noopener noreferrer" class="hover:text-[#e8a020] transition-colors">YouTube</a>
+        <a href="https://www.instagram.com/thewastelander_ig" target="_blank" rel="noopener noreferrer" class="hover:text-[#e8a020] transition-colors">Instagram</a>
+        <a href="mailto:timmy@thewastelander.com" class="hover:text-[#e8a020] transition-colors">timmy@thewastelander.com</a>
       </div>
-      <div class="status-panel">
-        <div class="status-title">// System Status</div>
-        <div class="status-row"><span class="status-label">Home Network</span><span class="status-val pending"><span class="dot pending"></span>In Progress</span></div>
-        <div class="status-row"><span class="status-label">Homelab</span><span class="status-val pending"><span class="dot pending"></span>Planning</span></div>
-        <div class="status-row"><span class="status-label">Unraid NAS</span><span class="status-val pending"><span class="dot pending"></span>Migrating</span></div>
-        <div class="status-row"><span class="status-label">Proxmox Backup</span><span class="status-val offline"><span class="dot offline"></span>Pending</span></div>
-        <div class="status-row"><span class="status-label">Media Stack</span><span class="status-val offline"><span class="dot offline"></span>Pending</span></div>
-        <div class="status-row"><span class="status-label">thewastelander.com</span><span class="status-val online"><span class="dot online"></span>Online</span></div>
-      </div>
-    </div>
-
-    <!-- POSTS: FEATURED -->
-    <div class="section" id="posts">
-      <div class="section-head">
-        <div class="sec-num">//</div>
-        <h2>Latest Dispatches</h2>
-      </div>
-
-      <div class="post-list">
-        <div class="post-card featured" id="post-featured">
-          <div class="post-card-header" onclick="togglePost('post-featured')">
-            <div class="post-card-top">
-              <div class="post-tag">Latest // Digital Rights</div>
-              <div class="post-title">You Don't Own Anything. Yet.</div>
-              <div class="post-date">2025 — Most Recent</div>
-              <div class="post-desc">Your movies, music, and photos live on someone else's server under someone else's rules. Streaming platforms pull content. Ebook sellers delete libraries. Here's how self-hosting gives you back control — and why that old laptop is your first step.</div>
-            </div>
-            <div class="post-toggle"><span class="post-arrow">→</span></div>
-          </div>
-          <div class="post-expand">
-            <div class="post-expand-inner">
-              <p>Remember that movie you <strong>"bought"</strong> on Vudu? That album in your Google Play library? That show you watched a dozen times? One day — no warning — it's just gone. Pulled. Delisted. Because you never actually owned it. <em>You rented the right to watch it.</em></p>
-              <p>Streaming platforms remove content constantly. Studios fight over licensing. Services shut down. Your digital "purchases" are licenses — and licenses can be revoked. Your photos on iCloud, Google Photos? Those live on someone else's hardware, subject to someone else's terms of service. Even ebooks from Amazon can vanish from your Kindle overnight. <strong>DRM</strong> — Digital Rights Management — is the lock they put on the media you think you own.</p>
-              <div class="p-callout">
-                <div class="p-callout-label">The Fix</div>
-                Self-host your media. Run your own server. Own your files. Control your data.
-              </div>
-              <p><strong>Jellyfin</strong> — Your own Netflix. Stream your movies and TV to any device, anywhere. Free. No subscription. Nobody pulls your library.<br><br>
-              <strong>Immich</strong> — Your own Google Photos. Every picture from your phone backed up automatically — to YOUR hardware. Private. Permanent.<br><br>
-              <strong>Navidrome</strong> — Your own Spotify. Your music, your rules.<br><br>
-              <strong>DRM-free ebooks</strong> from Humble Bundle or Standard Ebooks, managed in Calibre. Nobody deletes your bookshelf.</p>
-              <p>Got an old laptop from 2015? A desktop collecting dust? <em>That's a server.</em> Most home media setups run beautifully on hardware people throw away — an old i5, 8GB RAM, a couple of hard drives. You don't need new hardware. You need the right setup. I'll take old computers and hardware in trade for server setup or computer work.</p>
-            </div>
-            <div class="post-expand-footer">
-              <div class="post-status"><span class="dot online"></span><span style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:0.1em">PUBLISHED</span></div>
-              <span style="color:var(--text-dim)">Digital Rights // Self-Hosting // 2025</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ALL POSTS -->
-      <h3>All Posts</h3>
-      <div class="post-list">
-
-        <div class="post-card" id="post-1">
-          <div class="post-card-header" onclick="togglePost('post-1')">
-            <div class="post-card-top">
-              <div class="post-tag">Digital Rights</div>
-              <div class="post-title">You Don't Own Anything. Yet.</div>
-              <div class="post-date">2025</div>
-              <div class="post-desc">Your movies, music, and photos live on someone else's server under someone else's rules.</div>
-            </div>
-            <div class="post-toggle"><span class="post-arrow">→</span></div>
-          </div>
-          <div class="post-expand">
-            <div class="post-expand-inner">
-              <p>Remember that movie you <strong>"bought"</strong> on Vudu? That album in your Google Play library? That show you watched a dozen times? One day — no warning — it's just gone. Pulled. Delisted. Because you never actually owned it. <em>You rented the right to watch it.</em></p>
-              <p>Streaming platforms remove content constantly. Studios fight over licensing. Services shut down. Your digital "purchases" are licenses — and licenses can be revoked. Your photos on iCloud, Google Photos? Those live on someone else's hardware, subject to someone else's terms of service. Even ebooks from Amazon can vanish from your Kindle overnight. <strong>DRM</strong> — Digital Rights Management — is the lock they put on the media you think you own.</p>
-              <div class="p-callout">
-                <div class="p-callout-label">The Fix</div>
-                Self-host your media. Run your own server. Own your files. Control your data.
-              </div>
-              <p><strong>Jellyfin</strong> — Your own Netflix. Stream your movies and TV to any device, anywhere. Free. No subscription. Nobody pulls your library.<br><br>
-              <strong>Immich</strong> — Your own Google Photos. Every picture from your phone backed up automatically — to YOUR hardware. Private. Permanent.<br><br>
-              <strong>Navidrome</strong> — Your own Spotify. Your music, your rules.<br><br>
-              <strong>DRM-free ebooks</strong> from Humble Bundle or Standard Ebooks, managed in Calibre. Nobody deletes your bookshelf.</p>
-              <p>Got an old laptop from 2015? A desktop collecting dust? <em>That's a server.</em> Most home media setups run beautifully on hardware people throw away — an old i5, 8GB RAM, a couple of hard drives. You don't need new hardware. You need the right setup. I'll take old computers and hardware in trade for server setup or computer work.</p>
-            </div>
-            <div class="post-expand-footer">
-              <div class="post-status"><span class="dot online"></span><span style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:0.1em">PUBLISHED</span></div>
-              <span style="color:var(--text-dim)">Digital Rights // 2025</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ABOUT -->
-    <div class="section" id="about">
-      <div class="section-head">
-        <div class="sec-num">01</div>
-        <h2>About</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-prose">
-          <p>The Wastelander is a personal build documentation site and field journal — a place to record what works, what doesn't, and why certain decisions were made. The wasteland is unforgiving, but <em>knowledge endures</em>.</p>
-          <p>Projects documented here include a full home network rebuild, a three-machine homelab running Proxmox VE and Unraid, a self-hosted media and music stack, and various 3D printing builds designed to hold it all together physically. On the other side of that: writing about digital rights, the slow con the tech industry has been running on all of us, and what regular people can do about it.</p>
-          <p>Everything is documented as it happens — including the mistakes. <em>Especially the mistakes.</em></p>
-          <div class="callout">
-            <div class="callout-label">Philosophy</div>
-            Self-hosted where possible. Local-first always. Cloud only when there's no reasonable alternative. Technology should work for the person who owns it — not for the company that sold it to them.
-          </div>
-          <p>I help regular people build personal servers, repair computers, and take back control of their data. Old hardware accepted in trade. No jargon. No judgment. Just results.</p>
-        </div>
-        <div>
-          <div class="status-panel">
-            <div class="status-title">// Site Info</div>
-            <div class="status-row"><span class="status-label">Host</span><span class="status-val">Cloudflare Pages</span></div>
-            <div class="status-row"><span class="status-label">Domain</span><span class="status-val">thewastelander.com</span></div>
-            <div class="status-row"><span class="status-label">DNS</span><span class="status-val">Cloudflare</span></div>
-            <div class="status-row"><span class="status-label">SSL</span><span class="status-val online">Active</span></div>
-
-            <div class="status-row"><span class="status-label">Git Repo</span><span class="status-val">GitHub → Gitea</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+      <span class="text-[#4b5320]">404: TIMMY LOST THE TRAIL</span>
+    </footer>
 
   </main>
 
-  <div class="back-to-top">
-    <a href="#" class="btn">↑ Back to Top</a>
+  <!-- Toast Message Box -->
+  <div id="wl-toast" role="status" aria-live="polite" class="rounded">
+    COPIED: timmy@thewastelander.com
   </div>
 
-  <footer>
-    <span>THEWASTELANDER.COM // FIELD DOCUMENTATION // ALL RIGHTS RESERVED</span>
-    <span><a href="#">↑ Top</a></span>
-  </footer>
-
   <script>
-    function togglePost(id) {
-      const card = document.getElementById(id);
-      card.classList.toggle('open');
-    }
+    (function () {
+      // Handle cached image case where onload may fire before listeners attach
+      const badgeImg = document.getElementById('timmy-badge-img');
+      if (badgeImg && badgeImg.complete && badgeImg.naturalWidth > 0) {
+        badgeImg.classList.add('is-loaded');
+      }
 
-    document.querySelectorAll('.section').forEach((el, i) => {
-      el.style.animationDelay = (i * 0.08) + 's';
-    });
+      // Click-to-copy email using execCommand for iframe/GitHub Pages reliability
+      const copyBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('wl-toast');
+      const email = 'timmy@thewastelander.com';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2200);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = email;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(ok ? 'COPIED: ' + email : 'EMAIL: ' + email);
+          } catch (e) {
+            showToast('EMAIL: ' + email);
+          }
+        });
+      }
+    })();
   </script>
-
 </body>
 </html>
