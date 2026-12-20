@@ -6,6 +6,9 @@
   <title>The Wastelander — Salvage · Repair · Self-Host</title>
   <meta name="description" content="Salvage hardware. Fix what's dead. Own your media. Richmond, VA e-waste salvage, computer repair, and local self-hosting." />
 
+  <!-- Inline SVG Favicon: Terminal Timmy CRT Head -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='48' rx='10' fill='%23d8ccb2' stroke='%232e3214' stroke-width='4'/%3E%3Crect x='11' y='15' width='42' height='32' rx='5' fill='%230a0a0a' stroke='%231a1a1a' stroke-width='2'/%3E%3Crect x='20' y='24' width='6' height='8' rx='1' fill='%23ffcc44'/%3E%3Crect x='38' y='24' width='6' height='8' rx='1' fill='%23ffcc44'/%3E%3Cpath d='M22 38h4v2h12v-2h4v4h-2v2H24v-2h-2z' fill='%23ffcc44'/%3E%3Ccircle cx='49' cy='52' r='2' fill='%232e3214'/%3E%3C/svg%3E">
+
   <!-- Google Fonts: Oswald (300/400/600/700), Share Tech Mono (400), Source Serif 4 (300/300 italic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,12 +34,10 @@
       --wl-text-body: #c88818;
       --wl-text-muted: #7a5010;
       --wl-text-ghost: #3d2808;
-      --wl-od: #4b5320;
-      --wl-od-mid: #6b7340;
-      --wl-od-light: #a0b060;
-      --wl-od-dark: #2e3214;
       --wl-glow: #ffcc44;
-      --wl-red: #ef4444;
+      --wl-od: #4b5320;
+      --wl-od-dark: #2e3214;
+      --wl-od-light: #a8b860;
       --wl-max-width: 960px;
 
       --font-display: 'Oswald', sans-serif;
@@ -90,7 +91,7 @@
       background-size: 4px 4px;
     }
 
-    /* Top Amber Tape Bar */
+    /* Top Amber Tape Bar & OD-Green Variant */
     .wl-tape {
       background-color: var(--wl-bg-surface);
       border-bottom: 1px solid var(--wl-border);
@@ -99,6 +100,14 @@
       font-size: 11px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
+    }
+
+    .wl-tape.od {
+      background-color: var(--wl-od-dark);
+      border: 1px dashed var(--wl-od);
+      color: var(--wl-od-light);
+      text-transform: none;
+      letter-spacing: normal;
     }
 
     /* Responsive Main Container Padding */
@@ -144,7 +153,7 @@
       animation: wlFadeUp 0.6s ease both;
     }
 
-    /* Standalone Hero Badge Image (Separate block, NOT nested inside .wl-fadeup) */
+    /* Standalone Hero Badge Image (Separate CSS block, no outer rings, no captions) */
     .hero-badge {
       width: 192px;
       height: 192px;
@@ -207,7 +216,7 @@
     .wl-btn-email {
       background-color: var(--wl-bg-surface);
       color: var(--wl-text);
-      border: 1px solid var(--wl-od-mid);
+      border: 1px solid var(--wl-od);
       font-family: var(--font-mono);
       font-size: 12px;
       letter-spacing: 0.08em;
@@ -232,13 +241,6 @@
       border-top-color: var(--wl-od-light);
     }
 
-    /* OD-Green Transmissions Placeholder Band */
-    .wl-transmissions {
-      background-color: var(--wl-od-dark);
-      color: var(--wl-od-light);
-      border: 1px dashed var(--wl-od-mid);
-    }
-
     /* Minimal Footer */
     .wl-footer {
       border-top: 1px solid var(--wl-border);
@@ -257,7 +259,7 @@
       transform: translateX(-50%) translateY(12px);
       background-color: var(--wl-od-dark);
       color: var(--wl-od-light);
-      border: 1px solid var(--wl-od-mid);
+      border: 1px solid var(--wl-od);
       font-family: var(--font-mono);
       font-size: 12px;
       letter-spacing: 0.1em;
@@ -295,11 +297,11 @@
       <!-- 2. HERO SECTION -->
       <header class="text-center flex flex-col items-center pb-14 border-b border-[#2a1a00]">
 
-        <!-- Standalone Circular Image (No rings, no border, no SVG, no captions) -->
+        <!-- Standalone Circular Image (No rings, no captions) -->
         <img src="timmybadge.jpg" alt="Terminal Timmy" class="hero-badge" />
 
         <!-- Hero Eyebrow -->
-        <p class="font-mono-wl text-[11px] tracking-[0.2em] uppercase text-[#a0b060] mb-3 wl-fadeup">
+        <p class="font-mono-wl text-[11px] tracking-[0.2em] uppercase text-[#a8b860] mb-3 wl-fadeup">
           NODE // RICHMOND, VA // LOCAL HARDWARE &amp; MEDIA
         </p>
 
@@ -350,9 +352,9 @@
             class="wl-btn-email rounded px-5 py-2.5 inline-flex items-center gap-2 cursor-pointer"
             aria-label="Copy timmy@thewastelander.com to clipboard"
           >
-            <span class="text-[#a0b060]">EMAIL:</span>
+            <span class="text-[#a8b860]">EMAIL:</span>
             <span id="email-label" class="text-[#f0b030]">timmy@thewastelander.com</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a0b060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a8b860" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
@@ -360,66 +362,66 @@
         </div>
       </header>
 
-      <!-- 3. 3-COLUMN CAPABILITY STRIP (Core Pillars) -->
+      <!-- 3. 3-COLUMN CAPABILITY STRIP -->
       <section aria-label="Core Pillars" class="py-12 sm:py-14 wl-fadeup wl-delay-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <article class="wl-card rounded p-6">
-            <p class="font-mono-wl text-[10px] tracking-[0.16em] text-[#a0b060] mb-2">
+            <p class="font-mono-wl text-[10px] tracking-[0.16em] text-[#a8b860] mb-2">
               01 // SALVAGE
             </p>
             <h2 class="font-display text-xl font-semibold tracking-wide text-[#f0b030] uppercase mb-2.5">
-              E-Waste Reclamation
+              E-Waste Recovery
             </h2>
             <p class="font-body-wl text-[15px] leading-relaxed text-[#c88818] font-light">
-              Rescuing ignored office hardware and giving castoff gear a second tour of duty.
+              E-waste recovery &amp; hardware triage.
             </p>
           </article>
 
           <article class="wl-card rounded p-6">
-            <p class="font-mono-wl text-[10px] tracking-[0.16em] text-[#a0b060] mb-2">
+            <p class="font-mono-wl text-[10px] tracking-[0.16em] text-[#a8b860] mb-2">
               02 // REPAIR
             </p>
             <h2 class="font-display text-xl font-semibold tracking-wide text-[#f0b030] uppercase mb-2.5">
-              Bench Diagnostics
+              Diagnostics &amp; Cleanup
             </h2>
             <p class="font-body-wl text-[15px] leading-relaxed text-[#c88818] font-light">
-              Triage, component swaps, and keeping local machines out of the landfill.
+              Diagnostics, cleanup &amp; upgrades.
             </p>
           </article>
 
           <article class="wl-card rounded p-6">
-            <p class="font-mono-wl text-[10px] tracking-[0.16em] text-[#a0b060] mb-2">
+            <p class="font-mono-wl text-[10px] tracking-[0.16em] text-[#a8b860] mb-2">
               03 // SELF-HOST
             </p>
             <h2 class="font-display text-xl font-semibold tracking-wide text-[#f0b030] uppercase mb-2.5">
               Local Infrastructure
             </h2>
             <p class="font-body-wl text-[15px] leading-relaxed text-[#c88818] font-light">
-              Replacing monthly cloud subscriptions with hardware you actually own.
+              Local NAS, Proxmox &amp; private media.
             </p>
           </article>
         </div>
       </section>
 
-      <!-- 4. PLACEHOLDER BAND: TRANSMISSIONS INCOMING (OD-Green Accent) -->
+      <!-- 4. PLACEHOLDER TRANSMISSIONS BAND (.wl-tape.od) -->
       <section aria-label="Transmissions Incoming" class="pb-12 wl-fadeup wl-delay-4">
-        <div class="wl-transmissions rounded px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="wl-tape od rounded px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1.5">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#ffcc44] wl-blink" aria-hidden="true"></span>
-              <span class="font-mono-wl text-[11px] tracking-[0.18em] text-[#a0b060] uppercase">
+              <span class="font-mono-wl text-[11px] tracking-[0.18em] text-[#a8b860] uppercase">
                 TRANSMISSIONS INCOMING
               </span>
             </div>
-            <p class="font-body-wl text-[15px] text-[#a0b060] leading-relaxed max-w-xl font-light">
-              Companion build logs, repair dispatches, and self-hosting field guides will be indexed here. Subscribe to <strong class="font-normal text-[#f0b030]">@terminaltimmy</strong> on YouTube for upcoming drops.
+            <p class="font-body-wl text-[15px] text-[#a8b860] leading-relaxed max-w-xl font-light">
+              Video companion logs and field guides will be indexed here. Subscribe to <strong class="font-normal text-[#f0b030]">@terminaltimmy</strong> on YouTube for upcoming drops.
             </p>
           </div>
           <a
             href="https://www.youtube.com/@terminaltimmy"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-mono-wl text-xs tracking-[0.12em] uppercase text-[#ffcc44] hover:text-[#e8a020] border border-[#6b7340] hover:border-[#a0b060] rounded px-4 py-2.5 whitespace-nowrap transition-colors"
+            class="font-mono-wl text-xs tracking-[0.12em] uppercase text-[#ffcc44] hover:text-[#e8a020] border border-[#4b5320] hover:border-[#a8b860] rounded px-4 py-2.5 whitespace-nowrap transition-colors"
           >
             @terminaltimmy &rarr;
           </a>
@@ -433,7 +435,6 @@
       <div class="flex items-center justify-center gap-4 flex-wrap">
         <a href="https://www.youtube.com/@terminaltimmy" target="_blank" rel="noopener noreferrer" class="hover:text-[#e8a020] transition-colors">YouTube</a>
         <a href="https://www.instagram.com/thewastelander_ig" target="_blank" rel="noopener noreferrer" class="hover:text-[#e8a020] transition-colors">Instagram</a>
-        <a href="mailto:timmy@thewastelander.com" class="hover:text-[#e8a020] transition-colors">Email</a>
       </div>
     </footer>
 
